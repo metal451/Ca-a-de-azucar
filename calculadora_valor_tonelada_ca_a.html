@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Valor - Tonelada de Caña de Azúcar</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+  <div class="max-w-[1400px] mx-auto px-4 py-8 sm:px-6 lg:px-8">
+    
+    <!-- HEADER -->
+    <header class="border-b border-slate-800 pb-6 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="p-2 bg-brand-900/50 border border-brand-700/30 rounded-lg text-brand-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+            Calculadora de Valor: Tonelada de Caña
+          </h1>
+        </div>
+        <p class="text-slate-400 mt-1.5 text-sm sm:text-base">
+          Simulador analítico financiero para la valoración técnica de caña de azúcar en Bolivia.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btnExport" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm font-medium transition-colors flex items-center gap-2">
+          <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          Compartir Datos
+        </button>
+        <button id="btnReset" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-sm font-medium transition-colors text-slate-300">
+          Reestablecer Valores
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-COLUMN BALANCED LAYOUT GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
+      
+      <!-- COLUMN 1: PARÁMETROS TÉCNICOS Y CALIDAD -->
+      <div class="space-y-6">
+        
+        <!-- CARD 1: Calidad de Materia Prima -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+            <span class="text-brand-500 font-bold text-lg">1.</span>
+            <h2 class="text-lg font-bold text-white">Calidad de Materia Prima</h2>
+          </div>
+          
+          <div class="space-y-4">
+            <!-- Sacarosa Slider with Step Buttons -->
+            <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800/60">
+              <div class="flex justify-between items-center mb-2">
+                <label for="sacarosa" class="text-sm font-bold text-slate-200">Sacarosa en Caña (%)</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="document.getElementById('sacarosa').stepDown(); document.getElementById('sacarosa').dispatchEvent(new Event('input'));" class="w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-200 rounded-lg text-sm font-mono font-bold transition-colors select-none">-</button>
+                  <span class="text-sm text-brand-400 font-mono font-bold px-2.5 py-0.5 bg-slate-900 rounded border border-slate-800" id="valSacarosa">11.00%</span>
+                  <button type="button" onclick="document.getElementById('sacarosa').stepUp(); document.getElementById('sacarosa').dispatchEvent(new Event('input'));" class="w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-200 rounded-lg text-sm font-mono font-bold transition-colors select-none">+</button>
+                </div>
+              </div>
+              <input id="sacarosa" type="range" min="8" max="16" step="0.05" value="11" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" />
+              <p class="text-[12px] text-slate-400 font-medium mt-1.5">Porcentaje determinado en laboratorio de fábrica.</p>
+            </div>
+
+            <!-- Trash Slider with Step Buttons -->
+            <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800/60">
+              <div class="flex justify-between items-center mb-2">
+                <label for="trash" class="text-sm font-bold text-slate-200">Impurezas / Trash (%)</label>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="document.getElementById('trash').stepDown(); document.getElementById('trash').dispatchEvent(new Event('input'));" class="w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-200 rounded-lg text-sm font-mono font-bold transition-colors select-none">-</button>
+                  <span class="text-sm text-red-400 font-mono font-bold px-2.5 py-0.5 bg-slate-900 rounded border border-slate-800" id="valTrash">0.00%</span>
+                  <button type="button" onclick="document.getElementById('trash').stepUp(); document.getElementById('trash').dispatchEvent(new Event('input'));" class="w-7 h-7 flex items-center justify-center bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-slate-200 rounded-lg text-sm font-mono font-bold transition-colors select-none">+</button>
+                </div>
+              </div>
+              <input id="trash" type="range" min="0" max="15" step="0.1" value="0" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-brand-500" />
+              <p class="text-[12px] text-slate-400 font-medium mt-1.5">Sólidos insolubles, cogollo, hojas u otros contaminantes.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div>
+                <label for="maquila" class="block text-xs font-semibold text-slate-300 mb-1">Maquila Cañero (%)</label>
+                <div class="relative">
+                  <input id="maquila" type="number" step="0.1" value="57.2" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+                  <span class="absolute right-3 top-3 text-slate-500 text-base">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="eficiencia" class="block text-xs font-semibold text-slate-300 mb-1">Rendimiento Fabril (%)</label>
+                <div class="relative">
+                  <input id="eficiencia" type="number" step="0.5" value="100.0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+                  <span class="absolute right-3 top-3 text-slate-500 text-base">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: Precios de Mercado y Comercialización -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+            <span class="text-brand-500 font-bold text-lg">2.</span>
+            <h2 class="text-lg font-bold text-white">Precios y Comercialización</h2>
+          </div>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label for="precioQq" class="block text-xs font-semibold text-slate-300 mb-1">Precio Azúcar (Bs/qq)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-3 text-slate-500 text-base">Bs</span>
+                  <input id="precioQq" type="number" step="1" value="200" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+                </div>
+              </div>
+              <div>
+                <label for="comercializacion" class="block text-xs font-semibold text-slate-300 mb-1">Costo Ventas (Bs/qq)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-3 text-slate-500 text-base">Bs</span>
+                  <input id="comercializacion" type="number" step="0.5" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+                </div>
+              </div>
+            </div>
+            <p class="text-[12px] text-slate-400 font-medium">
+              El costo de ventas (comercialización) se descuenta directamente del valor por quintal percibido por el cañero.
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 3: Costos Operativos de Cosecha y Logística -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+            <span class="text-brand-500 font-bold text-lg">3.</span>
+            <h2 class="text-lg font-bold text-white">Costos Directos (Cosecha/Flete)</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="corte" class="block text-xs font-semibold text-slate-300 mb-1">Corte / Alce (Bs/t)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-3 text-slate-500 text-base">Bs</span>
+                <input id="corte" type="number" step="1" value="40" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+              </div>
+            </div>
+            <div>
+              <label for="transporte" class="block text-xs font-semibold text-slate-300 mb-1">Transporte / Flete (Bs/t)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-3 text-slate-500 text-base">Bs</span>
+                <input id="transporte" type="number" step="1" value="40" class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUMN 2: RESULTADOS Y PROYECCIÓN AGRÍCOLA -->
+      <div class="space-y-6">
+        
+        <!-- CARD 4: RESULTADO NETO PRINCIPAL (KPI AISLADO CON ALTO CONTRASTE) -->
+        <div class="bg-brand-600 border border-brand-500 rounded-2xl p-6 shadow-xl relative overflow-hidden text-slate-950">
+          <div class="absolute top-0 right-0 p-8 opacity-10 text-white pointer-events-none">
+            <svg class="w-36 h-36" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+            </svg>
+          </div>
+          
+          <div class="space-y-4">
+            <div>
+              <span class="text-xs font-extrabold tracking-wider uppercase text-brand-950/80">VALOR NETO ESTIMADO</span>
+              <div class="text-4xl sm:text-5xl font-black mt-1 font-mono tracking-tight text-white drop-shadow-md" id="lblValorNeto">
+                Bs 0.00
+              </div>
+              <p class="text-sm text-brand-950 font-semibold mt-2">
+                Por tonelada de caña de azúcar entregada en ingenio.
+              </p>
+            </div>
+            
+            <div class="bg-brand-950/25 border border-brand-900/30 rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-brand-950 font-bold">Rendimiento Azúcar:</span>
+                <span class="font-mono text-white font-bold" id="lblRendimientoReal">0.00 qq/t</span>
+              </div>
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-brand-950 font-bold">Ingreso Bruto / t:</span>
+                <span class="font-mono text-white font-bold" id="lblIngresoBrutoTon">Bs 0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-xs">
+                <span class="text-brand-950 font-bold">Costo Operativo / t:</span>
+                <span class="font-mono text-red-950 font-bold" id="lblCostoOperativoTon">Bs 0.00</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-4 pt-4 border-t border-brand-500/40 flex flex-wrap gap-x-6 gap-y-2 text-xs text-brand-950/80">
+            <span class="flex items-center gap-1 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              Maquila: <strong class="text-white" id="lblSumMaquila">57.2%</strong>
+            </span>
+            <span class="flex items-center gap-1 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              Quintal Base: <strong class="text-white">46 kg</strong>
+            </span>
+            <span class="flex items-center gap-1 font-semibold">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              Eficiencia Fabril: <strong class="text-white" id="lblSumEficiencia">100%</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- CARD 5: Proyección por Hectárea (Configuración) -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-brand-500 font-bold text-lg">4.</span>
+              <h2 class="text-lg font-bold text-white">Análisis de Rendimiento por Hectárea</h2>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer select-none">
+              <input type="checkbox" id="toggleHectarea" class="sr-only peer" checked>
+              <div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-300 after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand-600"></div>
+            </label>
+          </div>
+
+          <div id="sectionHectarea" class="space-y-4 transition-all duration-300">
+            <div>
+              <label for="rendimientoCampo" class="block text-xs font-semibold text-slate-300 mb-1">Rendimiento Agrícola Estimado (t/ha)</label>
+              <input id="rendimientoCampo" type="number" step="5" value="65" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-base text-white font-mono focus:outline-none focus:border-brand-500" />
+              <p class="text-[12px] text-slate-400 font-medium mt-1.5">Toneladas brutas cosechadas estimadas por hectárea.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 6: Resultados Hectárea -->
+        <div id="cardHectareaResult" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl grid grid-cols-1 gap-4">
+          <div class="p-4 bg-slate-950/40 rounded-xl border border-slate-800/40">
+            <span class="text-[11px] text-slate-400 block uppercase font-bold tracking-wider">Ingreso Bruto Proyectado / Ha</span>
+            <div class="text-2xl font-black font-mono mt-1 text-white" id="haIngresoBruto">Bs 0.00</div>
+          </div>
+          <div class="p-4 bg-slate-950/40 rounded-xl border border-slate-800/40">
+            <span class="text-[11px] text-slate-400 block uppercase font-bold tracking-wider">Costo de Logística y Ventas / Ha</span>
+            <div class="text-2xl font-black font-mono mt-1 text-red-400" id="haCostoTotal">Bs 0.00</div>
+          </div>
+          <div class="p-4 bg-emerald-950/30 rounded-xl border border-brand-800/30">
+            <span class="text-[11px] text-brand-400 block uppercase font-bold tracking-wider">Margen Neto Estimado / Ha</span>
+            <div class="text-2xl font-black font-mono mt-1 text-brand-400" id="haMargenNeto">Bs 0.00</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- COLUMN 3: DESGLOSE Y MATRIZ DE SENSIBILIDAD -->
+      <div class="space-y-6">
+        
+        <!-- CARD 7: CÁLCULOS INTERMEDIOS DETALLADOS -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Desglose de Conversión Industrial</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase">
+                  <th class="py-3 font-semibold">Concepto Operativo</th>
+                  <th class="py-3 text-right font-semibold">Conversión Física</th>
+                  <th class="py-3 text-right font-semibold">Valor Unitario</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/50 font-mono text-xs">
+                <tr>
+                  <td class="py-3 text-slate-300">Caña Neta Útil (Libre de Trash)</td>
+                  <td class="py-3 text-right text-white font-bold" id="tblCanaUtil">0.00 kg/t</td>
+                  <td class="py-3 text-right text-slate-400 font-medium">Merma por Trash</td>
+                </tr>
+                <tr>
+                  <td class="py-3 text-slate-300">Azúcar Producido Teórico</td>
+                  <td class="py-3 text-right text-white font-bold" id="tblAzucarTotalKg">0.00 kg/t</td>
+                  <td class="py-3 text-right text-slate-400 font-medium" id="tblRendimientoPorcentual">0.00% s/caña</td>
+                </tr>
+                <tr>
+                  <td class="py-3 text-slate-300">Producción Bruta en Quintales</td>
+                  <td class="py-3 text-right text-white font-bold" id="tblQqTotal">0.00 qq/t</td>
+                  <td class="py-3 text-right text-slate-400 font-medium">Base 46 kg/qq</td>
+                </tr>
+                <tr class="bg-brand-950/20">
+                  <td class="py-3 text-brand-400 font-bold">Cuota de Maquila del Cañero</td>
+                  <td class="py-3 text-right text-brand-400 font-extrabold" id="tblQqCanero">0.00 qq/t</td>
+                  <td class="py-3 text-right text-brand-500 font-bold" id="tblPorcentajeMaquila">57.20% de part.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 text-slate-300">Costo de Comercialización</td>
+                  <td class="py-3 text-right text-red-400 font-bold" id="tblCostoVentaTotal">Bs 0.00/t</td>
+                  <td class="py-3 text-right text-slate-400 font-medium" id="tblCostoVentaQq">Bs 0.00/qq</td>
+                </tr>
+                <tr>
+                  <td class="py-3 text-slate-300">Servicios Logísticos (Corte + Flete)</td>
+                  <td class="py-3 text-right text-red-400 font-bold" id="tblFleteCorte">Bs 0.00/t</td>
+                  <td class="py-3 text-right text-slate-400 font-medium">Costo directo campo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CARD 8: MATRIZ DE SENSIBILIDAD -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-slate-300 uppercase tracking-wider">Matriz de Sensibilidad Dinámica</h3>
+            <p class="text-xs text-slate-400 font-medium mt-1">
+              Análisis del <strong>Valor Neto de la Caña (Bs/t)</strong> cruzando variaciones de Sacarosa (filas) y Precio de Azúcar (columnas).
+            </p>
+          </div>
+          
+          <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-xs text-center border-collapse">
+              <thead class="bg-slate-950/80 text-slate-300">
+                <tr id="sensitivityHeader">
+                  <!-- JS populated -->
+                </tr>
+              </thead>
+              <tbody id="sensitivityBody" class="divide-y divide-slate-800/60 font-mono">
+                <!-- JS populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- FORMULA & FOOTER NOTE -->
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-400 space-y-2">
+          <p class="font-bold text-slate-300">Fórmula de cálculo parametrizada:</p>
+          <div class="bg-slate-900 p-3 rounded border border-slate-800 overflow-x-auto text-slate-300 font-mono text-[11px] leading-relaxed">
+            Valor Neto (Bs/t) = [ 1000 × (1 - Trash/100) × (Sacarosa/100) × (Eficiencia/100) / 46 ] × Maquila% × [ PrecioAzúcar - CostoVenta ] - Corte - Flete
+          </div>
+          <p class="text-[11px] text-slate-500 font-medium">
+            Nota: Este modelo asume relaciones lineales estándar. El rendimiento fabril real puede sufrir mermas adicionales de acuerdo a las políticas y eficiencias térmicas de cada ingenio azucarero de la región.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- NOTIFICATION CONTAINER -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-brand-700 text-white px-4 py-3 rounded-xl shadow-2xl border border-brand-500 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 text-sm">
+    <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    <span id="toastMessage">Acción completada con éxito.</span>
+  </div>
+
+  <script>
+    // Configuración y Constantes
+    const KG_POR_TONELADA = 1000;
+    const KG_POR_QUINTAL = 46;
+
+    // DOM Inputs
+    const inputs = {
+      sacarosa: document.getElementById("sacarosa"),
+      trash: document.getElementById("trash"),
+      maquila: document.getElementById("maquila"),
+      eficiencia: document.getElementById("eficiencia"),
+      precioQq: document.getElementById("precioQq"),
+      comercializacion: document.getElementById("comercializacion"),
+      corte: document.getElementById("corte"),
+      transporte: document.getElementById("transporte"),
+      rendimientoCampo: document.getElementById("rendimientoCampo"),
+      toggleHectarea: document.getElementById("toggleHectarea")
+    };
+
+    // DOM Display/Labels
+    const labels = {
+      valSacarosa: document.getElementById("valSacarosa"),
+      valTrash: document.getElementById("valTrash")
+    };
+
+    // DOM Outputs
+    const outputs = {
+      lblValorNeto: document.getElementById("lblValorNeto"),
+      lblRendimientoReal: document.getElementById("lblRendimientoReal"),
+      lblIngresoBrutoTon: document.getElementById("lblIngresoBrutoTon"),
+      lblCostoOperativoTon: document.getElementById("lblCostoOperativoTon"),
+      lblSumMaquila: document.getElementById("lblSumMaquila"),
+      lblSumEficiencia: document.getElementById("lblSumEficiencia"),
+      
+      // Hectárea
+      sectionHectarea: document.getElementById("sectionHectarea"),
+      cardHectareaResult: document.getElementById("cardHectareaResult"),
+      haIngresoBruto: document.getElementById("haIngresoBruto"),
+      haCostoTotal: document.getElementById("haCostoTotal"),
+      haMargenNeto: document.getElementById("haMargenNeto"),
+
+      // Intermedios
+      tblCanaUtil: document.getElementById("tblCanaUtil"),
+      tblAzucarTotalKg: document.getElementById("tblAzucarTotalKg"),
+      tblRendimientoPorcentual: document.getElementById("tblRendimientoPorcentual"),
+      tblQqTotal: document.getElementById("tblQqTotal"),
+      tblQqCanero: document.getElementById("tblQqCanero"),
+      tblPorcentajeMaquila: document.getElementById("tblPorcentajeMaquila"),
+      tblCostoVentaTotal: document.getElementById("tblCostoVentaTotal"),
+      tblCostoVentaQq: document.getElementById("tblCostoVentaQq"),
+      tblFleteCorte: document.getElementById("tblFleteCorte")
+    };
+
+    // UI Buttons
+    const btnReset = document.getElementById("btnReset");
+    const btnExport = document.getElementById("btnExport");
+    const toast = document.getElementById("toast");
+    const toastMessage = document.getElementById("toastMessage");
+
+    // Validador y Lector de entradas
+    function leerNumero(input) {
+      const valor = parseFloat(input.value);
+      return isNaN(valor) ? 0 : valor;
+    }
+
+    function formatBO(valor, decimales = 2) {
+      return valor.toLocaleString("es-BO", {
+        minimumFractionDigits: decimales,
+        maximumFractionDigits: decimales
+      });
+    }
+
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 3000);
+    }
+
+    // Lógica Central de Cálculo
+    function ejecutarSimulacion() {
+      // Inputs de interfaz
+      const S = leerNumero(inputs.sacarosa);
+      const T = leerNumero(inputs.trash);
+      const maquilaPct = leerNumero(inputs.maquila) / 100;
+      const eficienciaPct = leerNumero(inputs.eficiencia) / 100;
+      const P = leerNumero(inputs.precioQq);
+      const CCQ = leerNumero(inputs.comercializacion);
+      const corte = leerNumero(inputs.corte);
+      const transporte = leerNumero(inputs.transporte);
+      const rendimientoCampo = leerNumero(inputs.rendimientoCampo);
+      const isHectareaActive = inputs.toggleHectarea.checked;
+
+      // Actualizar valores de etiquetas de rango
+      labels.valSacarosa.textContent = S.toFixed(2) + "%";
+      labels.valTrash.textContent = T.toFixed(2) + "%";
+
+      // 1. Pérdidas físicas y conversión de materia prima
+      const canaUtilKg = KG_POR_TONELADA * (1 - T / 100);
+      
+      // 2. Producción de azúcar bajo eficiencia industrial parametrizada
+      const kgAzucarTotal = canaUtilKg * (S / 100) * eficienciaPct;
+      const rendimientoPorcentajeReal = (kgAzucarTotal / KG_POR_TONELADA) * 100;
+      
+      // 3. Conversión a quintales (qq base 46kg)
+      const qqTotal = kgAzucarTotal / KG_POR_QUINTAL;
+      const qqCanero = qqTotal * maquilaPct;
+
+      // 4. Cálculos Financieros Brutos y Deducciones
+      const valorBrutoCanero = qqCanero * P;
+      const costoComercializacionTotal = qqCanero * CCQ;
+      const costosLogisticaCorteYFlete = corte + transporte;
+      
+      // 5. Resultado Neto Final
+      const valorNetoT = valorBrutoCanero - costoComercializacionTotal - costosLogisticaCorteYFlete;
+
+      // Actualización de outputs principales
+      outputs.lblValorNeto.textContent = "Bs " + formatBO(valorNetoT, 2);
+      outputs.lblRendimientoReal.textContent = formatBO(qqCanero, 3) + " qq/t";
+      outputs.lblIngresoBrutoTon.textContent = "Bs " + formatBO(valorBrutoCanero, 2);
+      outputs.lblCostoOperativoTon.textContent = "Bs " + formatBO(costoComercializacionTotal + costosLogisticaCorteYFlete, 2);
+      
+      outputs.lblSumMaquila.textContent = (maquilaPct * 100).toFixed(1) + "%";
+      outputs.lblSumEficiencia.textContent = (eficienciaPct * 100).toFixed(1) + "%";
+
+      // Actualización de Desglose
+      outputs.tblCanaUtil.textContent = formatBO(canaUtilKg, 1) + " kg/t";
+      outputs.tblAzucarTotalKg.textContent = formatBO(kgAzucarTotal, 2) + " kg/t";
+      outputs.tblRendimientoPorcentual.textContent = formatBO(rendimientoPorcentajeReal, 2) + "%";
+      outputs.tblQqTotal.textContent = formatBO(qqTotal, 3) + " qq";
+      outputs.tblQqCanero.textContent = formatBO(qqCanero, 3) + " qq";
+      outputs.tblPorcentajeMaquila.textContent = (maquilaPct * 100).toFixed(2) + "%";
+      outputs.tblCostoVentaTotal.textContent = "Bs " + formatBO(costoComercializacionTotal, 2);
+      outputs.tblCostoVentaQq.textContent = "Bs " + formatBO(CCQ, 2);
+      outputs.tblFleteCorte.textContent = "Bs " + formatBO(costosLogisticaCorteYFlete, 2);
+
+      // Gestión de proyección por hectárea
+      if (isHectareaActive) {
+        outputs.sectionHectarea.classList.remove("hidden");
+        outputs.cardHectareaResult.classList.remove("hidden");
+        
+        const ingresoBrutoHa = valorBrutoCanero * rendimientoCampo;
+        const costoTotalHa = (costoComercializacionTotal + costosLogisticaCorteYFlete) * rendimientoCampo;
+        const margenNetoHa = valorNetoT * rendimientoCampo;
+
+        outputs.haIngresoBruto.textContent = "Bs " + formatBO(ingresoBrutoHa, 2);
+        outputs.haCostoTotal.textContent = "Bs " + formatBO(costoTotalHa, 2);
+        outputs.haMargenNeto.textContent = "Bs " + formatBO(margenNetoHa, 2);
+        
+        // Estilización de alertas según rentabilidad por hectárea
+        if (margenNetoHa < 0) {
+          outputs.haMargenNeto.className = "text-2xl font-black font-mono mt-1 text-red-400";
+        } else if (margenNetoHa === 0) {
+          outputs.haMargenNeto.className = "text-2xl font-black font-mono mt-1 text-slate-300";
+        } else {
+          outputs.haMargenNeto.className = "text-2xl font-black font-mono mt-1 text-brand-400";
+        }
+
+      } else {
+        outputs.sectionHectarea.classList.add("hidden");
+        outputs.cardHectareaResult.classList.add("hidden");
+      }
+
+      // Generar Matriz de Sensibilidad
+      renderMatrizSensibilidad(S, T, maquilaPct, eficienciaPct, CCQ, corte, transporte, P);
+    }
+
+    // Generador de la tabla de matriz de sensibilidad interactiva con contraste corregido
+    function renderMatrizSensibilidad(currentS, T, maquila, eficiencia, CCQ, corte, flete, currentPrice) {
+      const sensitivityHeader = document.getElementById("sensitivityHeader");
+      const sensitivityBody = document.getElementById("sensitivityBody");
+
+      // Rango de Precios (columnas)
+      const preciosRange = [
+        currentPrice - 20,
+        currentPrice - 10,
+        currentPrice,
+        currentPrice + 10,
+        currentPrice + 20
+      ].filter(p => p > 0);
+
+      // Rango de Sacarosa (filas)
+      const sacarosaRange = [
+        currentS - 1.5,
+        currentS - 0.75,
+        currentS,
+        currentS + 0.75,
+        currentS + 1.5
+      ].filter(s => s >= 8 && s <= 18);
+
+      sensitivityHeader.innerHTML = "";
+      sensitivityBody.innerHTML = "";
+
+      // Render Cabecera
+      const thCorner = document.createElement("th");
+      thCorner.className = "py-3 px-2 border-r border-slate-800 text-left font-bold text-[10px] text-slate-400 uppercase tracking-wider";
+      thCorner.innerHTML = "Sac.% \\ Precio";
+      sensitivityHeader.appendChild(thCorner);
+
+      preciosRange.forEach(price => {
+        const th = document.createElement("th");
+        th.className = "py-3 px-2 font-bold text-slate-300 text-center";
+        th.textContent = "Bs " + price;
+        if (price === currentPrice) {
+          th.classList.add("text-brand-400", "bg-brand-950/40", "border-x", "border-brand-500/20");
+        }
+        sensitivityHeader.appendChild(th);
+      });
+
+      // Render Filas
+      sacarosaRange.forEach(sac => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-800/40 transition-colors";
+
+        const tdSac = document.createElement("td");
+        tdSac.className = "py-2.5 px-2 text-left border-r border-slate-800 font-semibold text-slate-300";
+        tdSac.textContent = sac.toFixed(2) + "%";
+        if (Math.abs(sac - currentS) < 0.01) {
+          tdSac.classList.add("text-brand-400", "font-bold");
+        }
+        tr.appendChild(tdSac);
+
+        preciosRange.forEach(pr => {
+          const tdVal = document.createElement("td");
+          tdVal.className = "py-2.5 px-2 text-center";
+
+          const canaUtil = KG_POR_TONELADA * (1 - T / 100);
+          const kgAz = canaUtil * (sac / 100) * eficiencia;
+          const qqT = kgAz / KG_POR_QUINTAL;
+          const qqCan = qqT * maquila;
+          const valNeto = (qqCan * pr) - (qqCan * CCQ) - (corte + flete);
+
+          tdVal.textContent = valNeto.toFixed(1);
+
+          // Contraste de colores de alta legibilidad
+          if (valNeto < 80) {
+            tdVal.className += " text-red-200 bg-red-900/40 font-semibold";
+          } else if (valNeto >= 80 && valNeto < 150) {
+            tdVal.className += " text-yellow-200 bg-yellow-900/40 font-semibold";
+          } else {
+            tdVal.className += " text-emerald-200 bg-emerald-900/50 font-bold";
+          }
+
+          if (Math.abs(sac - currentS) < 0.01 && pr === currentPrice) {
+            tdVal.className += " ring-2 ring-brand-500/80 ring-inset text-white";
+          }
+
+          tr.appendChild(tdVal);
+        });
+
+        sensitivityBody.appendChild(tr);
+      });
+    }
+
+    function restablecerParametros() {
+      inputs.sacarosa.value = 11.00;
+      inputs.trash.value = 0.00;
+      inputs.maquila.value = 57.2;
+      inputs.eficiencia.value = 100.0;
+      inputs.precioQq.value = 200;
+      inputs.comercializacion.value = 0;
+      inputs.corte.value = 40;
+      inputs.transporte.value = 40;
+      inputs.rendimientoCampo.value = 65;
+      inputs.toggleHectarea.checked = true;
+
+      ejecutarSimulacion();
+      showToast("Valores restablecidos a parámetros estándar.");
+    }
+
+    function exportarInforme() {
+      const sacarosaVal = leerNumero(inputs.sacarosa).toFixed(2);
+      const trashVal = leerNumero(inputs.trash).toFixed(2);
+      const precioAz = leerNumero(inputs.precioQq).toFixed(2);
+      const netoTon = outputs.lblValorNeto.textContent;
+
+      let reporte = `--- INFORME DE VALORACIÓN: CAÑA DE AZÚCAR ---\n`;
+      reporte += `Sacarosa: ${sacarosaVal}%\n`;
+      reporte += `Materia Extraña (Trash): ${trashVal}%\n`;
+      reporte += `Precio Quintal Base: Bs ${precioAz}\n`;
+      reporte += `--------------------------------------------\n`;
+      reporte += `VALOR ESTIMADO NETO: ${netoTon}\n`;
+      
+      if (inputs.toggleHectarea.checked) {
+        reporte += `Margen Estimado por Ha: ${outputs.haMargenNeto.textContent} (Rendimiento: ${inputs.rendimientoCampo.value} t/ha)\n`;
+      }
+      reporte += `--------------------------------------------\n`;
+      reporte += `Simulado en la Calculadora de Valoración de Caña de Azúcar de Bolivia.`;
+
+      try {
+        const dummy = document.createElement("textarea");
+        document.body.appendChild(dummy);
+        dummy.value = reporte;
+        dummy.select();
+        document.execCommand("copy");
+        document.body.removeChild(dummy);
+        showToast("¡Informe de valoración copiado al portapapeles!");
+      } catch (err) {
+        showToast("Error al copiar el informe.");
+      }
+    }
+
+    // Vinculación de Event Listeners
+    Object.values(inputs).forEach(input => {
+      if (input.type === "range" || input.type === "number") {
+        input.addEventListener("input", ejecutarSimulacion);
+      }
+    });
+
+    inputs.toggleHectarea.addEventListener("change", ejecutarSimulacion);
+    btnReset.addEventListener("click", restablecerParametros);
+    btnExport.addEventListener("click", exportarInforme);
+
+    // Inicialización
+    ejecutarSimulacion();
+
+  </script>
+</body>
+</html>

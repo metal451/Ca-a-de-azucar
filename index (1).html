@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caña de Azúcar — Herramientas</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --ink: #111111;
+      --muted: #6b6b6b;
+      --green: #1f6f43;
+      --green-dark: #14532d;
+      --card: #ffffff;
+      --line: #d8d2c7;
+      --gold: #b38b2d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.5;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .tool {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 18px;
+      background: #fbfaf7;
+    }
+
+    .tool h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .tool p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .note {
+      margin-top: 22px;
+      padding-left: 14px;
+      border-left: 3px solid var(--gold);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    code {
+      background: #eee8dc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        align-items: flex-start;
+        padding: 16px;
+      }
+
+      .card {
+        padding: 22px;
+      }
+
+      .button {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card">
+      <div class="eyebrow">Herramientas agrícolas</div>
+      <h1>Caña de Azúcar</h1>
+      <p class="subtitle">
+        Acceso a herramientas de cálculo para analizar costos, rendimiento y valor económico de la caña.
+      </p>
+
+      <article class="tool">
+        <h2>Calculadora de valor por tonelada</h2>
+        <p>
+          Herramienta para estimar el valor en bolivianos de la tonelada de caña usando variables de producción, rendimiento y costos.
+        </p>
+        <a class="button" href="./calculadora_valor_tonelada_ca_a.html">
+          Abrir calculadora
+        </a>
+      </article>
+
+      <p class="note">
+        Este archivo debe llamarse <code>index.html</code> y estar en la raíz del repositorio, junto al archivo
+        <code>calculadora_valor_tonelada_ca_a.html</code>.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
